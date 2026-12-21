@@ -15,7 +15,7 @@ export const INTERESTS = [
 
 export const PACES = ['relaxed', 'balanced', 'packed'] as const;
 export const CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'MXN', 'INR'] as const;
-export const MAX_DAYS = 10;
+export const MAX_DAYS = 7;
 
 const isoDate = z
   .string()

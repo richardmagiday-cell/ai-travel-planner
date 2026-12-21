@@ -69,7 +69,7 @@ describe('parseTripRequest', () => {
 
   it('reports the first problem with its field name', () => {
     expect(parseTripRequest({ destination: 'K', days: 3, budget: 100 })).toMatchObject({ ok: false, error: expect.stringMatching(/^destination/) });
-    expect(parseTripRequest({ destination: 'Kyoto', days: 30, budget: 100 })).toMatchObject({ ok: false, error: expect.stringMatching(/up to 10 days/) });
+    expect(parseTripRequest({ destination: 'Kyoto', days: 30, budget: 100 })).toMatchObject({ ok: false, error: expect.stringMatching(/up to 7 days/) });
     expect(parseTripRequest({ destination: 'Kyoto', days: 3, budget: 100, interests: ['hacking'] })).toMatchObject({ ok: false });
     expect(parseTripRequest({ destination: 'Kyoto', days: 3, budget: 100, startDate: '2027-02-30x' })).toMatchObject({ ok: false });
   });
