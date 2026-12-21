@@ -47,10 +47,12 @@ export function parseTripRequest(body: unknown): { ok: true; data: TripRequest }
 }
 
 export function formatMoney(amount: number, currency: string): string {
+  // Whole amounts (and large or yen amounts) without cents; otherwise always two decimals.
+  const cents = currency !== 'JPY' && amount < 1000 && !Number.isInteger(amount);
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency,
-    maximumFractionDigits: currency === 'JPY' || amount >= 1000 ? 0 : 2,
-    minimumFractionDigits: 0,
+    maximumFractionDigits: cents ? 2 : 0,
+    minimumFractionDigits: cents ? 2 : 0,
   }).format(amount);
 }

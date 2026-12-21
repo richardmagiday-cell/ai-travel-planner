@@ -159,7 +159,8 @@ describe('small helpers', () => {
 
   it('formats money per currency', () => {
     expect(formatMoney(1234.5, 'USD')).toBe('$1,235');
-    expect(formatMoney(12.5, 'EUR')).toBe('€12.5');
+    expect(formatMoney(12.5, 'EUR')).toBe('€12.50');
+    expect(formatMoney(40, 'EUR')).toBe('€40');
     expect(formatMoney(5000, 'JPY')).toBe('¥5,000');
   });
 });
