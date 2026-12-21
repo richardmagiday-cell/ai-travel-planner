@@ -65,3 +65,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
   body { background: #fff; }
   .card { break-inside: avoid; border-color: #ccc; }
 }
+
+/* ---------- Planner form ---------- */
+.hero { text-align: center; margin: 1rem 0 2rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 0.6rem; letter-spacing: -0.02em; }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+.trip-form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem 1rem; max-width: 900px; margin: 0 auto; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field > label, .field legend { font-weight: 700; font-size: 0.92rem; padding: 0; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+#destination { font-size: 1.2rem; padding: 0.8rem 1rem; }
+.input-group { display: flex; }
+.input-group input { border-radius: 10px 0 0 10px; }
+.input-group select { width: auto; border-radius: 0 10px 10px 0; border-left: 0; background: #f7f4ef; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { padding: 0.4rem 0.85rem; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; text-transform: capitalize; user-select: none; background: #fff; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.segmented label { display: flex; flex-direction: column; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented strong { text-transform: capitalize; }
+.segmented span { font-size: 0.82rem; }
+.segmented label.on { border-color: var(--accent); background: var(--accent-soft); }
+.segmented label:has(input:focus-visible) { outline: 3px solid var(--coral); outline-offset: 2px; }
+.form-actions { align-items: center; }
+.form-actions .button { min-width: 240px; font-size: 1.05rem; }
+
+.loading { max-width: 560px; margin: 2rem auto; text-align: center; }
+.loading h2 { margin: 0.5rem 0; }
+.globe { font-size: 3rem; animation: spin 3s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.progress { height: 6px; background: #efe9df; border-radius: 99px; overflow: hidden; margin-top: 1rem; }
+.progress div { height: 100%; background: var(--accent); transition: width 0.8s ease; }
+@media (prefers-reduced-motion: reduce) { .globe { animation: none; } }
+
+@media (max-width: 760px) {
+  .trip-form { grid-template-columns: 1fr 1fr; }
+  .segmented { grid-template-columns: 1fr; }
+}
