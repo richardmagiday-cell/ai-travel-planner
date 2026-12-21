@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { distanceKm, isValidLatLng, mapsSearchUrl } from '../lib/geo';
 import { formatMoney, parseTripRequest, type TripRequest } from '../lib/trip/request';
 import type { ItineraryDraft } from '../lib/trip/schema';
+import { sampleTrip } from '../lib/trip/sample';
 import { addDays, finalizeTrip } from '../lib/trip/trip';
 
 const LISBON = { lat: 38.7223, lng: -9.1393 };
@@ -141,5 +142,15 @@ describe('small helpers', () => {
     expect(formatMoney(1234.5, 'USD')).toBe('$1,235');
     expect(formatMoney(12.5, 'EUR')).toBe('€12.5');
     expect(formatMoney(5000, 'JPY')).toBe('¥5,000');
+  });
+});
+
+describe('sample trip', () => {
+  it('is internally consistent', () => {
+    const trip = sampleTrip();
+    expect(trip.days).toHaveLength(3);
+    expect(trip.warnings).toEqual([]);
+    expect(trip.days.flatMap((d) => d.activities).every((a) => a.location.position !== null)).toBe(true);
+    expect(trip.budget.total).toBeLessThanOrEqual(trip.budget.budget);
   });
 });
