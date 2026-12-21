@@ -30,3 +30,17 @@ export function mapsSearchUrl(name: string, address: string, city: string): stri
   const query = [name, address, city].filter(Boolean).join(', ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+
+// Google Maps directions links accept an origin, a destination and up to 9 waypoints.
+const MAX_WAYPOINTS = 9;
+
+/** Google Maps directions link visiting the stops in order, or null with fewer than two stops. */
+export function directionsUrl(stops: { name: string; address: string }[], city: string): string | null {
+  if (stops.length < 2) return null;
+  const q = (s: { name: string; address: string }) => [s.name, s.address, city].filter(Boolean).join(', ');
+  const route = stops.slice(0, MAX_WAYPOINTS + 2);
+  const params = new URLSearchParams({ api: '1', origin: q(route[0]), destination: q(route[route.length - 1]) });
+  const waypoints = route.slice(1, -1).map(q);
+  if (waypoints.length > 0) params.set('waypoints', waypoints.join('|'));
+  return `https://www.google.com/maps/dir/?${params}`;
+}

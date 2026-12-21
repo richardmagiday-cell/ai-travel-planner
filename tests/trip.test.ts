@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, isValidLatLng, mapsSearchUrl } from '../lib/geo';
+import { directionsUrl, distanceKm, isValidLatLng, mapsSearchUrl } from '../lib/geo';
 import { formatMoney, parseTripRequest, type TripRequest } from '../lib/trip/request';
 import type { ItineraryDraft } from '../lib/trip/schema';
 import { sampleTrip } from '../lib/trip/sample';
@@ -55,6 +55,25 @@ describe('geo helpers', () => {
     expect(mapsSearchUrl('Belém Tower', 'Av. Brasília', 'Lisbon')).toBe(
       'https://www.google.com/maps/search/?api=1&query=Bel%C3%A9m%20Tower%2C%20Av.%20Bras%C3%ADlia%2C%20Lisbon',
     );
+  });
+});
+
+describe('directionsUrl', () => {
+  const stop = (name: string) => ({ name, address: '' });
+
+  it('routes through stops in order', () => {
+    const url = new URL(directionsUrl([stop('A'), stop('B'), stop('C')], 'Lisbon')!);
+    expect(url.searchParams.get('origin')).toBe('A, Lisbon');
+    expect(url.searchParams.get('waypoints')).toBe('B, Lisbon');
+    expect(url.searchParams.get('destination')).toBe('C, Lisbon');
+  });
+
+  it('needs two stops and caps waypoints at nine', () => {
+    expect(directionsUrl([stop('A')], 'X')).toBeNull();
+    const many = Array.from({ length: 15 }, (_, i) => stop(`S${i}`));
+    const url = new URL(directionsUrl(many, 'X')!);
+    expect(url.searchParams.get('waypoints')!.split('|')).toHaveLength(9);
+    expect(url.searchParams.get('destination')).toBe('S10, X');
   });
 });
 
